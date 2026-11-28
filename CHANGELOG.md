@@ -2,6 +2,15 @@
 
 > 本文件保留完整历史（从最新版本往回读）。README 只保留最近三个版本的摘要。
 
+### v2.8.3
+
+- **修复**：含 pptx 的章节「视频不播放、直接跳章节」。实测附件顺序是 `[video, document]`，DOM 顺序却是 `[downloadfile(pptx), video]`；旧逻辑只比较数量（2/2 相等）并按 DOM 顺序配对，`missonVideo` 拿到 PPT 的 iframe，找不到 `<video>` 后干等到超时再 `switchMission()`。现改为按 **objectid → 模块路径（`modules/video`、`modules/pdf|downloadfile` 等）→ 顺序兜底** 建立附件与 iframe 的映射，数量相等但顺序不同也能纠正
+- **修复**：视频 iframe 不像媒体页时只等 **8 秒**就跳过并记录 src，不再干等 3 分钟；无 iframe 的重试上限 5 次（15s）
+- **修复**：翻页/切章选择器——`#mainid > .prev_next.next` 在实际 DOM 中匹配不到（真实结构是 `#mainid > #prevNextFocus > #prevNextFocusNext`），多页章节会误跳章节；现优先 `#prevNextFocusNext`，退回 `#mainid .prev_next.next`，最后用 `PCount.next(..., false)` 兜底；卡片翻页优先点 `.prev_ul` 的下一页页签
+- **修复**：进入 `toNext()` 前统一关闭平台 `checkJob` 守卫，避免“任务都完成了却切不动章节”的确认弹窗
+- **修复**：完成检测改用同一套映射取容器（`el.closest('.ans-attach-ct')`），不再按 iframe 数推进下标
+- **提示**：平台弹出【9010】操作异常图片验证码时，日志会提示需要人工过验证（脚本不处理验证码）
+
 ### v2.8.2
 
 - **修复**：阅读理解/完形填空这类**复合题被整块跳过**（GitHub Issue #2）。根因是标题映射把「阅读理解」一律当成类型 4（简答），而类型 4 分支只找文本框；实际题目里是 5 道 A/B/C/D 子题，于是整块被跳过。现改为：父题自动**展开为子题**（`.Py-mian1` / `.questionLi` / `.sub_question` 等），子题按 **DOM 结构**判题型（有单选项→单选、有复选项→多选、有文本框→简答），标题只作兜底

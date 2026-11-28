@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name                AI学习通助手（DeepSeek 原生多模态）
-// @version             2.8.2
-// @description         基于DeepSeek的学习通自动答题助手，deepseek-flash原生视觉识别图片题；v2.8.2 修复阅读理解/完形填空复合题被整块跳过、增加提交前未作答守卫；任务链同一对话重做与平台评估驱动，附件按 Markdown 原文注入，用户自行填写API密钥免费使用
+// @version             2.8.3
+// @description         基于DeepSeek的学习通自动答题助手，deepseek-flash原生视觉识别图片题；v2.8.3 修复附件顺序与 DOM 顺序不一致导致视频拿错 iframe、多页翻页与章节切换选择器；阅读理解复合题展开与提交守卫，任务链同一对话重做，用户自行填写API密钥免费使用
 // @author              Khihl & DeepSeek Harness
 // @originalAuthor      Ne-21
 // @match               *://*.chaoxing.com/*
@@ -197,6 +197,7 @@ var _logP = {
 }
 
 var _mlist, _defaults, _domList, $subBtn, $saveBtn, $frame_c, $okBtn;
+var _vidNoDomRetry = 0;
 var _currentOptionHtml = '';
 var _lastMatchInfo = '';
 var _currentQuestionMeta = null;
@@ -243,25 +244,11 @@ if (_l.hostname == 'i.mooc.chaoxing.com' || _l.hostname == "i.chaoxing.com") {
     } else {
         waitForJQueryElement('.wrap .ans-cc .ans-attach-ct').then(function () {
             top.checkJob ? top.checkJob = () => false : true
-            _domList = []
             _mlist = parsedParams['attachments']
             _defaults = parsedParams['defaults']
-            // 按每个 iframe 逐个推入 _domList，确保与 _mlist 一一对应
-            // 修复：原来每个 .ans-attach-ct 推入一个 jQuery 对象，
-            //       若一个容器内有多个 iframe（如两个视频），第二个会被跳过
-            $('.wrap .ans-cc .ans-attach-ct').each(function() {
-                var iframes = $(this).find('iframe');
-                if (iframes.length === 0) {
-                    _domList.push($());
-                } else {
-                    iframes.each(function() {
-                        _domList.push($(this));
-                    });
-                }
-            })
-            if (_domList.length !== _mlist.length) {
-                logger(_logP.TASK + '[警告] 任务列表与DOM数量不一致（任务' + _mlist.length + '/DOM' + _domList.length + '），部分任务可能无法处理。', 'warn')
-            }
+            // 按「objectid / 模块路径」把 attachments 配到 iframe，而不是按 DOM 顺序：
+            // 实测附件 [video, document] 对应 DOM 可能是 [downloadfile(pptx), video]
+            _domList = tcBuildDomList(_mlist)
             // 接收父页面发送的跳过任务指令
             window.addEventListener('message', function(event) {
                 if (!event.data || event.data.type !== 'NE21_SKIP_TASK') return
@@ -1618,7 +1605,7 @@ function showBox() {
 
     // ===== 更新检查（v2.7.0） =====
     var NE21_LOCAL_VER = (typeof GM_info !== 'undefined' && GM_info && GM_info.script && GM_info.script.version) || '2.8.0';
-    var NE21_BUILD = '20261118T1800';
+    var NE21_BUILD = '20261128T1520';
     try { window.__ne21Ver = NE21_LOCAL_VER; window.__ne21Build = NE21_BUILD; } catch (e) { }
     var NE21_THROTTLE = 30 * 60 * 1000;   // 自动检查最小间隔：30 分钟
     var NE21_RAW_URL = 'https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js';
@@ -2103,47 +2090,115 @@ function markTaskFinished(el) {
     } catch (e) { /* ignore */ }
 }
 
+/* ---------- 附件 ↔ iframe 身份映射（DOM 顺序不可靠） ---------- */
+// 学习通 attachments 顺序与容器顺序可以不一致：实测 [video, document] 的附件
+// 对应 DOM 却是 [downloadfile(pptx), video]。只比较数量发现不了，视频会拿到
+// PPT 的 iframe 一直等 video 元素。这里按「objectid → 模块路径 → 顺序兜底」配对。
+
+function tcAttModule(att) {
+    if (!att) return '';
+    return att.type || (att.property && att.property.module) || '';
+}
+
+function tcAttIdentity(att) {
+    if (!att) return '';
+    var p = att.property || {};
+    return String(p.objectid || p._jobid || att.objectid || att.jobid || '');
+}
+
+function tcModulePathRe(mod) {
+    var m = String(mod || '').toLowerCase();
+    if (m === 'insertvideo' || m === 'video') return /modules\/video\//i;
+    if (m === 'insertaudio' || m === 'audio') return /modules\/audio\//i;
+    if (m === 'insertdoc' || m === 'document' || m === 'doc') return /modules\/(pdf|downloadfile|document|ppt)\//i;
+    if (m === 'read' || m === 'insertbook' || m === 'book') return /modules\/(read|book)\//i;
+    if (m === 'live') return /modules\/live\//i;
+    if (m === 'microcourse' || m === 'insertmicrocourse') return /modules\/microcourse\//i;
+    if (m === 'insertbbs' || m === 'bbs') return /modules\/bbs\//i;
+    return null;
+}
+
+function tcIframeSrc(ifr) {
+    try { return String(ifr.getAttribute('src') || ifr.src || ''); } catch (e) { return ''; }
+}
+
+// iframes: [{el, src}]；used: {index:true}；返回 {el, src, why} | null
+function tcPickDomFor(att, iframes, used) {
+    var id = tcAttIdentity(att);
+    var re = tcModulePathRe(tcAttModule(att));
+    var best = -1, bestScore = 0;
+    for (var i = 0; i < iframes.length; i++) {
+        if (used[i]) continue;
+        var src = iframes[i].src || '';
+        var score = 0;
+        if (id && src.indexOf(id) >= 0) score += 100;
+        if (re && re.test(src)) score += 60;
+        if (score > bestScore) { bestScore = score; best = i; }
+    }
+    var why = bestScore >= 100 ? 'objectid' : (bestScore >= 60 ? 'module' : 'order');
+    if (best < 0) {
+        for (var j = 0; j < iframes.length; j++) {
+            if (!used[j]) { best = j; break; }
+        }
+    }
+    if (best < 0) return null;
+    used[best] = true;
+    return { el: iframes[best].el, src: iframes[best].src, why: why };
+}
+
+// 生成与 attachments 等长的 _domList；解析不到的附件给空 jQuery（不再错位）
+function tcBuildDomList(attachments) {
+    var iframes = [];
+    try {
+        $('.wrap .ans-cc .ans-attach-ct').each(function () {
+            $(this).find('iframe').each(function () { iframes.push({ el: this, src: tcIframeSrc(this) }); });
+        });
+    } catch (e) { /* ignore */ }
+    var used = {};
+    var out = [];
+    var matched = 0;
+    (attachments || []).forEach(function (att) {
+        var pick = tcPickDomFor(att, iframes, used);
+        if (pick) matched++;
+        out.push(pick ? $(pick.el) : $());
+    });
+    try {
+        logger(_logP.TASK + '[映射] 附件 ' + (attachments || []).length + ' 个 / iframe ' + iframes.length
+            + ' 个，按模块匹配 ' + matched + ' 个（不依赖 DOM 顺序）', 'info');
+    } catch (e) { /* ignore */ }
+    return out;
+}
+
 function hasUnfinishedTaskPoints() {
     try {
-        var containers = document.querySelectorAll('.wrap .ans-cc .ans-attach-ct');
-        if (!containers || containers.length === 0) return false;
-        // 只检测视频/测验/直播类任务点（PPT、文档、阅读不参与，避免页面切换时误报）
-        var taskTypes = ['video', 'workid', 'live', 'insertaudio'];
         var rawParams = getTaskParams();
         if (!rawParams || rawParams === '$mArg') return false;
         var params = $.parseJSON(rawParams);
         if (!params || !params['attachments']) return false;
         var attachments = params['attachments'];
+        // 只检测视频/测验/直播类任务点（PPT、文档、阅读不参与，避免页面切换时误报）
+        var taskTypes = ['video', 'workid', 'live', 'insertaudio'];
+        var doms = (typeof _domList !== 'undefined' && _domList) ? _domList : [];
+        if (doms.length !== attachments.length) doms = tcBuildDomList(attachments);
 
-        // 容器与 attachments 是「按顺序一一对应」的，cIdx 必须对每个附件都前进；
-        // 之前只在被检测的类型上前进，页面里只要有 PPT/文档排在前面，后面的视频
-        // 就会去查前面那个文档容器，永远没有 ans-job-finished → 误报未完成。
-        var cIdx = 0;
         for (var i = 0; i < attachments.length; i++) {
             var att = attachments[i];
-            var container = containers[cIdx];
-            if (!container) break;
-            var iframes = container.querySelectorAll('iframe');
-            var step = Math.max(iframes.length, 1);
-
             var type = att['type'];
             if (type === undefined && att['property']) type = att['property']['module'];
-
-            // job 字段不存在 = 平台判定该任务点已完成（各 misson 也是据此跳过的）。
-            // 这种情况下无论如何都不该算"未完成"。
-            var pending = att['job'] !== undefined && att['job'] !== null;
-
-            if (taskTypes.indexOf(type) !== -1
-                && pending
-                && !(isTaskMode() && att['jobid'] == undefined)
-                && !container.classList.contains('ans-job-finished')) {
-                return true;
-            }
-            cIdx += step;
+            if (taskTypes.indexOf(type) === -1) continue;
+            // job 字段不存在 = 平台判定已完成，绝不算未完成
+            if (att['job'] === undefined || att['job'] === null) continue;
+            // 任务模式下没有 jobid 的任务会被各 misson 跳过
+            if (isTaskMode() && att['jobid'] == undefined) continue;
+            var d = doms[i];
+            var el = d && d[0] ? d[0] : null;
+            var box = el && el.closest ? el.closest('.ans-attach-ct') : (el ? el.parentElement : null);
+            if (!box || !box.classList.contains('ans-job-finished')) return true;
         }
     } catch (e) { /* ignore */ }
     return false;
 }
+
 
 // 检测当前是否为闯关模式（课程列表中任意章节的 status 包含"闯关"）
 function isChallengeMode() {
@@ -2158,6 +2213,9 @@ function isChallengeMode() {
 }
 
 function toNext() {
+    // PCount.next 内部有 checkJob()/checkUnsave() 守卫，会弹窗拦住跳转；
+    // 进入导航前统一关掉，避免「任务都做完了却切不动章节」
+    try { top.checkJob = () => false } catch (e) { /* ignore */ }
     refreshCourseList().then((res) => {
         // 检测当前课时是否还有未完成的页面（兼容多种 DOM 结构）
         // 返回 { activeIndex, total, hasNext, tabs } 或 null
@@ -2204,7 +2262,16 @@ function toNext() {
         // 点击章节内 “下一页” 按钮（仅在当前课时尚有页面时使用，避免误跳到下一章节）
         function clickNextPageBtn() {
             $('#ne-21log', window.parent.document).html('')
-            var nextBtn = top.document.querySelector('#mainid > .prev_next.next')
+            // 卡片页签：点当前 active 的下一个 li（学习通的真正翻页方式）
+            try {
+                var lis = top.document.querySelectorAll('.prev_ul > li, #prev_tab > li, #prevTabBox > li')
+                for (var i = 0; i < lis.length; i++) {
+                    if (!lis[i].classList.contains('active')) continue
+                    if (lis[i + 1]) { lis[i + 1].click(); return true }
+                    break
+                }
+            } catch (e) { /* ignore */ }
+            var nextBtn = top.document.querySelector('#mainid .prev_next.next')
             if (nextBtn) { nextBtn.click(); return true }
             return false
         }
@@ -2213,10 +2280,18 @@ function toNext() {
         // 找不到时再退回 #prevNextFocusNext（仅用于章节级跳转）
         function clickNextChapterBtn() {
             $('#ne-21log', window.parent.document).html('')
-            var nextBtn = top.document.querySelector('#mainid > .prev_next.next')
-            if (nextBtn) { nextBtn.click(); return true }
+            try { top.checkJob = () => false } catch (e) { /* ignore */ }
+            // #prevNextFocusNext 在 #mainid > #prevNextFocus 里，`#mainid > .prev_next` 匹配不到
             var focusBtn = top.document.querySelector('#prevNextFocusNext')
             if (focusBtn) { focusBtn.click(); return true }
+            var nextBtn = top.document.querySelector('#mainid .prev_next.next')
+            if (nextBtn) { nextBtn.click(); return true }
+            if (top.PCount && top.PCount.next) {
+                try {
+                    top.PCount.next('0', _defaults.knowledgeid, _defaults.courseid, _defaults.clazzid, '', false)
+                    return true
+                } catch (e) { /* ignore */ }
+            }
             return false
         }
 
@@ -2227,18 +2302,8 @@ function toNext() {
             if (_toNextRetryCount <= _maxRetry) {
                 logger(_logP.NAV + '[警告] 检测到未完成任务点，第' + _toNextRetryCount + '/' + _maxRetry + '次重新处理。', 'warn')
                 try {
-                    _domList = []
                     _mlist = $.parseJSON(getTaskParams())['attachments']
-                    $('.wrap .ans-cc .ans-attach-ct').each(function() {
-                        var iframes = $(this).find('iframe');
-                        if (iframes.length === 0) {
-                            _domList.push($());
-                        } else {
-                            iframes.each(function() {
-                                _domList.push($(this));
-                            });
-                        }
-                    })
+                    _domList = tcBuildDomList(_mlist)
                 } catch (e) {
                     logger(_logP.NAV + '[错误] 任务列表重新解析失败：' + e.message + '。', 'error')
                     _toNextRetryCount = 0
@@ -2424,10 +2489,13 @@ function missonVideo(dom, obj) {
         return switchMission();
     }
 
-    // DOM 层面检测：父元素含 ans-job-finished 类表示任务点已完成
-    if (!setting.review && dom.length > 0 && dom[0].parentElement && dom[0].parentElement.classList.contains('ans-job-finished')) {
-        logger(_logLabel + '[跳过] ' + name + ' 任务点已完成（DOM检测）。', 'skip');
-        return switchMission();
+    // DOM 层面检测：任务容器含 ans-job-finished 类表示任务点已完成
+    if (!setting.review && dom.length > 0 && dom[0]) {
+        var _doneBox = dom[0].closest ? dom[0].closest('.ans-attach-ct') : dom[0].parentElement;
+        if (_doneBox && _doneBox.classList.contains('ans-job-finished')) {
+            logger(_logLabel + '[跳过] ' + name + ' 任务点已完成（DOM检测）。', 'skip');
+            return switchMission();
+        }
     }
 
     // 兼容 jQuery 对象和原生 DOM：统一取原生 iframe 元素
@@ -2439,9 +2507,16 @@ function missonVideo(dom, obj) {
     }
 
     if (!target) {
-        logger(_logLabel + '[警告] 未找到' + taskLabel + ' iframe，3秒后重试。', 'warn');
+        _vidNoDomRetry++;
+        if (_vidNoDomRetry >= 5) {
+            _vidNoDomRetry = 0;
+            logger(_logLabel + '[错误] ' + name + ' 连续 5 次没有可用的 iframe，跳过该任务。', 'error');
+            return switchMission();
+        }
+        logger(_logLabel + '[警告] 未找到' + taskLabel + ' iframe，3秒后重试（' + _vidNoDomRetry + '/5）。', 'warn');
         return setTimeout(() => missonVideo(dom, obj), 3000);
     }
+    _vidNoDomRetry = 0;
 
     logger(_logLabel + '[信息] ' + name + '，正在解析。', 'info');
 
@@ -2453,10 +2528,25 @@ function missonVideo(dom, obj) {
         return switchMission();
     }
 
-    // 等待视频元素加载，500ms 轮询 + 3 分钟超时
-    waitForMediaElement(doc, 500, 3 * 60 * 1000).then(function (media) {
+    // 先判断拿到的 iframe 像不像媒体页：不像就只等 8 秒，避免错配后干等 3 分钟
+    var _src = '';
+    try { _src = String(target.getAttribute('src') || target.src || ''); } catch (e) { /* ignore */ }
+    var _looksMedia = /modules\/(video|audio)\//i.test(_src);
+    if (!_looksMedia) {
+        logger(_logLabel + '[警告] ' + name + ' 的 iframe 不是媒体页（' + _src.slice(0, 90) + '），只等 8 秒。', 'warn');
+    }
+
+    // 等待视频元素加载：正常媒体页 3 分钟，疑似错配 8 秒
+    waitForMediaElement(doc, 500, _looksMedia ? 3 * 60 * 1000 : 8000).then(function (media) {
         if (!media) {
-            logger(_logLabel + '[错误] ' + name + ' 媒体元素未找到或加载超时。', 'error');
+            var _pageText = '';
+            try { _pageText = String((doc.body && doc.body.innerText) || ''); } catch (e) { /* ignore */ }
+            if (/9010|操作异常|验证码/.test(_pageText)) {
+                logger(_logLabel + '[警告] 平台弹出验证码/操作异常（9010），需要你手动完成验证后再继续。', 'warn');
+            }
+            logger(_logLabel + '[错误] ' + name + (_looksMedia
+                ? ' 媒体元素未找到或加载超时。'
+                : ' iframe 内没有媒体元素（src 不像视频模块），已跳过，请检查附件与 iframe 映射。'), 'error');
             return switchMission();
         }
 

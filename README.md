@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/releases"><img src="https://img.shields.io/badge/version-2.8.2-38BDF8?style=flat-square" alt="版本 2.8.2"></a>
+  <a href="https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/releases"><img src="https://img.shields.io/badge/version-2.8.3-38BDF8?style=flat-square" alt="版本 2.8.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square" alt="MIT 许可证"></a>
   <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square" alt="Tampermonkey 用户脚本"></a>
   <a href="https://platform.deepseek.com"><img src="https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square" alt="DeepSeek 原生多模态"></a>
@@ -163,6 +163,8 @@
 </details>
 
 ## 更新日志
+
+**v2.8.3** — 修复「附件顺序与 DOM 顺序不一致」导致视频拿错 iframe、卡在“正在解析”后跳章节：改为按 objectid / 模块路径配对（`video→modules/video`、`document→pdf/downloadfile`），视频错配时 8 秒内跳过；同时修正多页翻页与下一节按钮的选择器，导航前关闭平台 `checkJob` 守卫。
 
 **v2.8.2** — 修复阅读理解/完形填空复合题被整块跳过（父题展开为子题、DOM 优先判题型）；提交前校验未作答题目，不再带着空题自动提交。
 
