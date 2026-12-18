@@ -26,11 +26,12 @@
 
 ### 2. 安装脚本
 
-**[➡️ 安装 chaoxing-autoanswer.user.js](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
+**[➡️ 安装 chaoxing-autoanswer.user.js（GitHub Raw）](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
 
-国内网络打不开 `raw.githubusercontent.com` 时，用镜像安装：
+国内网络打不开 `raw.githubusercontent.com` 时，用下面的镜像安装（均跟随 `main` 分支最新脚本）：
 
-`https://ghproxy.net/https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js`
+- **[安装 chaoxing-autoanswer.user.js（ghproxy 镜像）](https://ghproxy.net/https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
+- **[安装 chaoxing-autoanswer.user.js（gh-proxy 镜像）](https://gh-proxy.com/https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
 
 > 脚本头部带 `@downloadURL` / `@updateURL`，装一次之后由油猴自动检查更新。
 
