@@ -33,6 +33,35 @@
 - 上传：不再因未填姓名/学号阻断生成与注入；注入补派发 `input` 事件；上传后核对平台文件记录；未拿到可信新成绩置 `phase='hold'` 停止刷新；`done` 跟随当前平台状态不再只增不减；完成判定增加结构化兜底；锁写后回读 + `storage` 接管取消。
 - 移除开发者调试面板（整套 `tcDebug*/tcDbg*`）与「跳过任务」按钮及 `NE21_SKIP_TASK` 逻辑。
 
+### 通用运行状态指示器扩展（原「AI 思考中」）
+
+- 状态条从「仅 AI 思考中」扩展为通用 `#ne-21thinking`：按优先级显示 已暂停 > 忙碌栈（AI 请求 / 任务链阶段：等待老师回复、等待评分、读取附件、上传、核对记录、等待评估）> 当前任务类型标签（视频/音频播放中、测验/作业处理中、文档/PPT 处理中、阅读/读书/直播/速课、讨论区回复、课程任务、考试、整卷预览答题、作业作答、任务链运行/对话）。带 spinner、呼吸圆点与忙碌计时（Ns）。
+- 删除独立的 `#tcBusy` 忙碌条与 `tcBusyEnsure/Render` 实现；`tcBusyStart/Stop/SetLabel/Reset` 改为委托统一状态栈（`showThinking/hideThinking`），不再出现两个指示器。
+- 任务类型标签接线：`ne21RunCurrentPage`（页面类型）、`missonStart`（任务类型）、`switchMission`（切换下一任务）、`tcChainLoop` 各退出点（清空）；暂停/恢复/停止同步刷新。
+- 跨 frame 状态上报：子 iframe 通过 `postMessage({type:'NE21_STATUS_REPORT', active, label, time})` 上报给顶层，顶层按最近活动源渲染，避免多个 frame 抢写同一 DOM；顶层课程外壳页不设自己的标签，由真正干活的子 iframe 决定显示内容。
+- 版本 v3.0.39 / build 20261219T0510。
+
+### 课程全部处理完毕后进入明确的「已完成」结束状态
+
+- 之前 `toNext()` 输出「此课程全部处理完毕」后直接 `return`，没有任何状态复位：浮窗仍显示运行中/停止按钮/任务处理中，用户不知道已经结束。
+- 新增 `_ne21Finished` 与 `ne21FinishAll(reason)`：课程处理完毕时置 `_ne21On=false`、`_ne21Finished=true`，取消等待与进行中请求，状态条固定显示「全部任务已完成」，头部运行芯片显示「已完成」（dot 加 `done` 类），开始/停止按钮回到「开始」、暂停禁用；`#tcBarText` 写入「脚本：已完成 · 此课程全部处理完毕」。
+- 跨 frame：终结可能发生在 cards 子 iframe，`ne21FinishAll` 先向顶层 `postMessage({cmd:'finish', reason})`，顶层统一更新全局开关/UI/日志，再通知下层；`ne21ApplyCmd` 增加 `finish` 分支。
+- 状态持久化：`sessionStorage['ne21.globalRun']='done'`，刷新/重载后恢复「已完成」显示且不会自动重新运行；再次点「开始」会清除完成态并写入 `run`。
+- 版本 v3.0.42 / build 20261219T0720。
+
+### 修复翻页/切章后卡住（iframe 重载后不自动继续）
+
+- 根因：`ne21RestoreIfNeeded()` 原先在路由分发之后（约 431 行）同步调用；子 iframe 重载时顶层尚未执行到 `_ne21LogMods/_ne21LvlTag/_logP` 等 var 初始化，`logger()` 在 `ne21NormLog` 中读取 `_ne21LogMods.test(...)` / `_ne21LvlTag[color]` 抛 `TypeError`；该异常又被外层 `try { … } catch (e) {}` 吞掉——结果是 `_ne21On=true`、任务标签已设置（状态条显示「任务处理中」），但 `ne21RunCurrentPage()` 在打第一条检测日志前就中断，`waitForJQueryElement → missonStart` 永远没执行。点一次停止再开始（或主页面首次发 postMessage）时脚本已执行完顶层代码，所以能正常工作。
+- 修复：把 `ne21RestoreIfNeeded()` 移到脚本文件最末尾（所有顶层初始化完成后）执行；`ne21NormLog` 增加 `_ne21LvlTag/_ne21LogMods` 未就绪兜底；恢复失败时输出 `console.error('[ne21] restore failed:', e)` 不再静默。
+- 版本 v3.0.41 / build 20261219T0650。
+
+### 修复「AI 思考中」状态指示器失效
+
+- 补齐 `#ne-21thinking` 的样式：默认隐藏（`display:none`），`.ne21-active` 时显示为带旋转 spinner + 呼吸圆点的状态条，使用主题变量适配浅/深色。
+- 重新接线：`ne21GmRequest` 仅对 AI 对话请求（URL 含 `/chat/completions`）在发送时 `showThinking()`、在 onload/onerror/ontimeout/onabort 统一 `hideThinking()`；更新检查、赞助资源等普通请求不点亮。
+- 嵌套 AI 请求用 `_ne21ThinkingCount` 计数，全部结束后才熄灭；全局停止调用 `resetThinking()` 强制复位，防止中断请求导致常亮。
+- 版本 v3.0.38 / build 20261219T0440。
+
 ### 兼容性与日志
 
 - `waitForJQueryElement` 增加 20s 超时；`waitForMediaElement` 深层查找同源嵌套 iframe（≤3 层）与 shadowRoot，并在停止/文档失效时清理定时器提前返回。
