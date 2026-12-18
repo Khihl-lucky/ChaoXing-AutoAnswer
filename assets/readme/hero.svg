@@ -26,12 +26,10 @@
     <text x="64" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#7C8AA5">一个 API Key · 油猴一键安装 · 开源免费</text>
 
     <g id="meta-chips" transform="translate(64 296)">
-      <rect x="0" y="0" width="104" height="38" rx="19" fill="#111A2E" stroke="#1E3A5F"/>
-      <text x="52" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#38BDF8">v3.0.37</text>
-      <rect x="116" y="0" width="104" height="38" rx="19" fill="#111A2E" stroke="#1E3A5F"/>
-      <text x="168" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#A9B8CE">MIT</text>
-      <rect x="232" y="0" width="150" height="38" rx="19" fill="#111A2E" stroke="#1E3A5F"/>
-      <text x="307" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#A9B8CE">Tampermonkey</text>
+<rect x="0" y="0" width="104" height="38" rx="19" fill="#111A2E" stroke="#1E3A5F"/>
+<text x="52" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#A9B8CE">MIT</text>
+<rect x="116" y="0" width="150" height="38" rx="19" fill="#111A2E" stroke="#1E3A5F"/>
+<text x="191" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#A9B8CE">Tampermonkey</text>
     </g>
   </g>
 
