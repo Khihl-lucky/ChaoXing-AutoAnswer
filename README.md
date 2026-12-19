@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/releases"><img src="https://img.shields.io/badge/version-3.0.37-38BDF8?style=flat-square" alt="版本 3.0.37"></a>
+  <a href="https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/releases"><img src="https://img.shields.io/badge/version-3.0.44-38BDF8?style=flat-square" alt="版本 3.0.44"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square" alt="MIT 许可证"></a>
   <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square" alt="Tampermonkey 用户脚本"></a>
   <a href="https://platform.deepseek.com"><img src="https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square" alt="DeepSeek 原生多模态"></a>
