@@ -17,6 +17,18 @@ v3.0.46 · MIT · 非官方用户脚本
 - 🤖 **AI 实践任务链**：作为任务类型之一，支持对话节点与上传作品节点自动完成，按平台评分迭代。
 - 🛑 **可控、不静默跳过**：浮窗提供 `▶ 开始 / ⏹ 停止` 与 `⏸ 暂停 / ▶ 继续`；未达合格分、附件读取失败、上传未落库、评估读不到都会停下提示，而不是假装完成。
 
+## 实拍效果
+
+> 点击图片可查看原图。
+
+**AI 实践任务链：最终得分 96 分（达标线 60 分）**
+
+[![高分任务链实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/01-task-chain.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/01-task-chain.png)
+
+| 测验实拍：答案与正确答案一致，平台判定正确 | 自动完成任务点：已完成 58 / 58 |
+| :---: | :---: |
+| [![高分测验实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/02-quiz.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/02-quiz.png) | [![自动完成任务点实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/03-task-points.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/03-task-points.png) |
+
 ## 快速开始
 
 ### 1. 安装脚本管理器
@@ -52,6 +64,10 @@ v3.0.46 · MIT · 非官方用户脚本
 | `⏸ 暂停` / `▶ 继续` | 暂停当前运行（视频会暂停播放），恢复后继续 |
 
 > 进入页面默认**不会自动运行**；开始状态会记录在当前标签页，翻页/切章节后自动恢复。日志实时显示在浮窗里，切换任务不会清空历史。
+
+**脚本界面实拍：运行状态、任务处理进度与日志都在同一个浮窗。**
+
+[![学习通脚本界面实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/04-ui-panel.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/04-ui-panel.png)
 
 ## 怎么工作
 
