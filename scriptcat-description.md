@@ -23,6 +23,8 @@
 
 ### 2. 安装脚本
 
+- **直接通过当前网站提供的安装途径安装**：在当前脚本网站页面点击安装入口即可；也可以使用下面的 Raw / 镜像地址手动安装。
+
 **[➡️ 安装 chaoxing-autoanswer.user.js（GitHub Raw）](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
 
 国内网络打不开 `raw.githubusercontent.com` 时，用下面的镜像安装（均跟随 `main` 分支最新脚本）：
