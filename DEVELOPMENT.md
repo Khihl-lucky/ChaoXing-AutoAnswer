@@ -11,6 +11,21 @@
 - **状态以平台为准**：完成标记、节点分数、作答记录都读平台结构化数据并校验新鲜度，不拿旧成绩当新结果。
 - **可控与可恢复**：停止会取消等待并 abort 进行中的请求；重试有上限（AI 超时 2 次、未完成任务点 5/10 次）；日志跨 iframe 去重。
 
+## 内部实现与 README 迁入细节（v3.0.46）
+
+- **页面检测与分发**：`ne21RunCurrentPage()` 依据 URL 路径与 DOM 特征识别课程任务（cards）、考试（exam / exam-preview）、作业（homework）、讨论区（bbs）、任务链（task-chain / dialogue）等页面类型，再进入对应处理函数（`missonStart`、`missonExam`、`missonExamPreview`、`missonHomeWork`、`missonBbsPage`、`tcBoot` 等）。
+- **任务匹配**：课程页解析附件列表，按模块路径/objectid 配对容器与 iframe；每类任务由独立处理器执行。视频/音频完成状态轮询；取到错误 iframe 时 8 秒快速失败，避免卡死。
+- **状态校验**：以平台结构化状态为准——完成标记、节点分数、`taskFlowList`、`uploadInfo`、作答记录与新鲜度校验；不拿旧成绩当新结果，读不到可信结果时停下提示。
+- **模型与图片请求细节**：
+
+  | 模型名 | Context | Vision | 脚本用途 |
+  |---|---:|---|---|
+  | `deepseek-flash` | 1M | 支持 | 文本与图片默认模型 |
+  | `deepseek-v4-pro` | 1M | 不支持 | 可选纯文本强推理，图片题仍转交 `deepseek-flash` |
+
+  图片以 base64 `data:image/png` 内联在 `user` 消息中，`detail: "high"`；单张上限 32 MiB，请求体上限 48 MiB。旧的 `deepseek-v4-flash` / `-vision-exp` 已退役，脚本将其视为支持视觉，便于第三方中转兼容。
+- **v3.0.46**：仅升级脚本头部 `@description`、README / `scriptcat-description.md` 文案与版本元数据（3.0.46 / build 20261221T0127）；无运行时逻辑变更。
+
 ## 项目结构
 
 ```text
