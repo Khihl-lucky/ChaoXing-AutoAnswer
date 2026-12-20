@@ -2,9 +2,9 @@
 
 ![超星学习通自动化助手](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/hero.svg)
 
-![版本 3.0.44](https://img.shields.io/badge/version-3.0.44-38BDF8?style=flat-square) ![MIT 许可证](https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square) ![Tampermonkey 用户脚本](https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square) ![DeepSeek 原生多模态](https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square)
+![版本 3.0.45](https://img.shields.io/badge/version-3.0.45-38BDF8?style=flat-square) ![MIT 许可证](https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square) ![Tampermonkey 用户脚本](https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square) ![DeepSeek 原生多模态](https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square)
 
-版本：v3.0.44 · 许可：MIT · 非官方用户脚本
+版本：v3.0.45 · 许可：MIT · 非官方用户脚本
 
 **一个 DeepSeek API Key + 一个「开始」按钮**：视频、音频、测验、作业、文档/PPT、阅读、直播、讨论区、考试等课程任务，交给它跑。脚本默认不自动开工，什么时候开始、暂停、停止都由你决定。
 
