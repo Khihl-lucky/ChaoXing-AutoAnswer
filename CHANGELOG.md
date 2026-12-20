@@ -6,7 +6,7 @@
 
 - 重写脚本头部 `@description`：以「一个 DeepSeek Key + 一个『开始』按钮」开场，列出视频/音频、测验/作业、文档/PPT/阅读、讨论区、考试整卷预览、AI 实践任务链全接管；点明 DeepSeek 原生多模态自动识图答题，并保留默认不自动开工、随时暂停/停止、考试不自动交卷等边界。
 - README / `scriptcat-description.md` 同步升级（正文一致）：标题改为与 `@name` 一致的「AI学习通助手（DeepSeek 原生多模态）」；首屏换成钩子 + 场景句 + 四条 emoji 卖点（全任务类型接管 / 原生多模态 / AI 实践任务链 / 可控不静默跳过）；版本徽章与版本文字同步为 `3.0.46`。
-- 新增 4 张实拍截图（源文件仍保存在仓库 `assets/readme/shots/`）：AI 实践任务链最终 96 分、测验作答命中正确答案、自动完成任务点 58/58、学习通脚本界面；README 在「它做什么」之后新增「实拍效果」小节（任务链 96 分横幅 + 测验/任务点两列表格，图片可点击查看原图），脚本界面实拍放在「快速开始 → 4. 点击开始」控制条说明之后。截图外链改用 Gitee raw 绝对地址（`https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/<文件名>`，已逐张校验 200 且 SHA-256 与仓库内压缩 PNG 一致），国内访问更稳；`scriptcat-description.md` 同步。
+- 新增 4 张实拍截图（存放于仓库 `assets/readme/shots/`）：AI 实践任务链最终 96 分、测验作答命中正确答案、自动完成任务点 58/58、学习通脚本界面；README 在「它做什么」之后新增「实拍效果」小节（任务链 96 分横幅 + 测验/任务点两列表格，图片可点击查看原图），脚本界面实拍放在「快速开始 → 4. 点击开始」控制条说明之后；`scriptcat-description.md` 同步。截图只使用 `raw.githubusercontent.com` 绝对地址（脚本猫只接受 GitHub 托管图片；Gitee raw 外链已验证可访问但实测脚本猫不接受，故已回退）。
 - 按 README 写作规则收敛：移除头部 `@downloadURL` / `@updateURL` 元数据说明；「怎么工作」与「功能一览」去掉 URL+DOM、`taskFlowList`、objectid、iframe、8 秒快速失败等实现细节；删除「模型与图片细节」小节（base64、32MiB/48MiB、退役模型名等迁入 `DEVELOPMENT.md`）；「浮窗与界面」去掉跨产品描述。其余安装、控制条、配置表、FAQ、注意事项、免责声明、致谢与许可保留。
 - 版本号同步为 `v3.0.46` / build `20261221T0127`：脚本头部 `@version`、`TC_SCRIPT_VERSION`、`TC_BUILD`、浮窗显示版本号、README 徽章/版本文字；无运行时逻辑变更。
 
