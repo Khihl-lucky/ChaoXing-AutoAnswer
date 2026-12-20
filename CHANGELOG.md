@@ -6,6 +6,7 @@
 
 - 脚本头部新增 `@tag` 搜索标签：`学习通`、`超星学习通`、`超星`、`网课助手`、`DeepSeek`、`AI答题`、`自动答题`、`自动播放`、`AI实践`、`任务链`。
 - 版本号同步为 `v3.0.44` / build `20261219T1908`；README 版本徽标、脚本猫发布介绍版本同步；README 主图移除硬编码版本号；无运行时逻辑变更。
+- 文档：README 与 `scriptcat-description.md` 改为 GitHub / 脚本猫通用版本——SVG 与徽章使用绝对 Raw/HTTPS 地址，所有文件链接改为绝对 GitHub URL，移除原始 HTML 包裹与 `<details>` 折叠块；技术亮点、项目结构、开发与参考资料迁至 `DEVELOPMENT.md`。
 
 ## v3.0.x（全局控制、稳定性与兼容性）
 

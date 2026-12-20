@@ -1,13 +1,10 @@
-<p align="center">
-  <img src="assets/readme/hero.svg" width="100%" alt="超星学习通自动化助手：基于 DeepSeek 原生多模态的 Tampermonkey 用户脚本，自动处理视频、测验、文档、讨论区与考试">
-</p>
+# 学习通AI助手（DeepSeek 原生多模态）
 
-<p align="center">
-  <a href="https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/releases"><img src="https://img.shields.io/badge/version-3.0.44-38BDF8?style=flat-square" alt="版本 3.0.44"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square" alt="MIT 许可证"></a>
-  <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square" alt="Tampermonkey 用户脚本"></a>
-  <a href="https://platform.deepseek.com"><img src="https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square" alt="DeepSeek 原生多模态"></a>
-</p>
+![超星学习通自动化助手](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/hero.svg)
+
+![版本 3.0.44](https://img.shields.io/badge/version-3.0.44-38BDF8?style=flat-square) ![MIT 许可证](https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square) ![Tampermonkey 用户脚本](https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square) ![DeepSeek 原生多模态](https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square)
+
+版本：v3.0.44 · 许可：MIT · 非官方用户脚本
 
 **一个 DeepSeek API Key + 一个「开始」按钮**：视频、音频、测验、作业、文档/PPT、阅读、直播、讨论区、考试等课程任务，交给它跑。脚本默认不自动开工，什么时候开始、暂停、停止都由你决定。
 
@@ -20,9 +17,9 @@
 
 ## 快速开始
 
-### 1. 安装油猴
+### 1. 安装脚本管理器
 
-前往 [Tampermonkey 官网](https://www.tampermonkey.net/) 安装浏览器扩展。
+前往脚本管理器官网安装浏览器扩展：**脚本猫（ScriptCat）**、**Tampermonkey** 或 **Violentmonkey**，建议使用现代 Chromium 内核浏览器。
 
 ### 2. 安装脚本
 
@@ -33,11 +30,13 @@
 - **[安装 chaoxing-autoanswer.user.js（ghproxy 镜像）](https://ghproxy.net/https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
 - **[安装 chaoxing-autoanswer.user.js（gh-proxy 镜像）](https://gh-proxy.com/https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/chaoxing-autoanswer.user.js)**
 
-> 脚本头部带 `@downloadURL` / `@updateURL`，装一次之后由油猴自动检查更新。
+也可以手动新建脚本，把 [chaoxing-autoanswer.user.js](https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/blob/main/chaoxing-autoanswer.user.js) 全文粘贴进去保存。
+
+> 脚本头部带 `@downloadURL` / `@updateURL`，装一次之后由脚本管理器自动检查更新。
 
 ### 3. 填 API Key
 
-打开任意学习通页面 → 脚本浮窗 → **设置** → 填入 DeepSeek API Key（[platform.deepseek.com](https://platform.deepseek.com) 获取）。文本题与图片题共用这一个 Key。
+打开任意学习通页面，打开脚本浮窗的 **设置**，填入 DeepSeek API Key（在 [platform.deepseek.com](https://platform.deepseek.com) 获取）。文本题与图片题共用这一个 Key；API 费用按 DeepSeek 用量计费，Key 自备。
 
 ### 4. 点击「开始」
 
@@ -52,12 +51,10 @@
 
 ## 怎么工作
 
-<p align="center">
-  <img src="assets/readme/workflow.svg" width="100%" alt="脚本工作流程：检测页面 → 匹配任务 → 执行任务 → 校验平台状态 → 进入下一项，异常时停下提示">
-</p>
+![脚本工作流程](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/workflow.svg)
 
 1. **检测页面**：点击 `▶ 开始` 后，按当前 URL 与 DOM 特征判断页面类型（课程任务、考试、作业、讨论区、任务链等），再分发到对应处理函数。
-2. **匹配任务**：课程页解析 `mArg` 附件列表，按模块路径/objectid 配对容器与 iframe；每类任务由独立处理器执行。
+2. **匹配任务**：课程页解析附件列表，按模块路径/objectid 配对容器与 iframe；每类任务由独立处理器执行。
 3. **执行任务**：视频播放/答题/文档翻阅等均在主循环中进行，支持随时暂停与停止；停止会取消等待并中断进行中的请求。
 4. **校验状态**：以平台结构化状态为准（完成标记、`taskFlowList`、未作答校验），不靠文案猜测；拿不到可信结果时停下提示，由你决定。
 
@@ -77,7 +74,7 @@
 
 - **U校园同款风格**：极光玻璃浮窗、状态 chips（API / 模型 / 运行状态）、分组设置卡片、深色毛玻璃日志终端。
 - **浅色 / 深色双主题**：默认跟随系统，头部月亮/太阳按钮切换并记忆。
-- **工具与设置**：`设置 / 日志 / 关于` 工具栏；设置按 DeepSeek、视频/答题/测验、AI 实践任务链分组。
+- **工具与设置**：设置 / 日志 / 关于工具栏；设置按 DeepSeek、视频/答题/测验、AI 实践任务链分组。
 - **每日三页弹窗**：脚本介绍 → 赞助码 → 赞助人名单，读完后手动关闭；「关于」打开同一弹窗；浮窗底部带赞助二维码与作者署名。
 
 ## 配置
@@ -91,18 +88,15 @@
 | 文本模型 | `deepseek-flash`（快、支持图片）/ `deepseek-v4-pro`（强推理、纯文本） | `deepseek-flash` |
 | 图片题处理 | `自动路由` / `总是用多模态` / `只用文本模型` | `自动路由` |
 
-<details>
-<summary>模型与图片细节（官方信息）</summary>
+### 模型与图片细节
 
 | 模型名 | Context | Vision | 脚本用途 |
 |---|---:|---|---|
-| `deepseek-flash` | 1M | ✅ | 文本与图片默认模型 |
-| `deepseek-v4-pro` | 1M | ❌ | 可选纯文本强推理，图片题仍转交 `deepseek-flash` |
+| `deepseek-flash` | 1M | 支持 | 文本与图片默认模型 |
+| `deepseek-v4-pro` | 1M | 不支持 | 可选纯文本强推理，图片题仍转交 `deepseek-flash` |
 
 - 图片以 base64 `data:image/png` 内联在 `user` 消息中，`detail: "high"`；单张上限 32 MiB，请求体上限 48 MiB。
 - 旧的 `deepseek-v4-flash` / `-vision-exp` 已被官方退役，脚本已将其视为支持视觉，便于第三方中转兼容。
-
-</details>
 
 ### 视频 / 答题 / 测验
 
@@ -116,8 +110,7 @@
 | 测验自动提交 | 答题完成后自动提交；有未作答题目时会停住 | 关闭 |
 | 强制提交 | 忽略未作答校验强制提交 | 关闭 |
 
-<details>
-<summary>AI 实践 · 任务链（可选功能，点开查看参数）</summary>
+### AI 实践 · 任务链（可选功能）
 
 | 参数 | 说明 | 默认值 |
 |---|---|---|
@@ -130,68 +123,38 @@
 | 节点合格分 | 低于该分数视为未通过并重做（可按页面解锁条件自动跟随） | `61` |
 | 姓名 / 学号 / 班级 | 实验报告封面与文件名（选填） | — |
 
-</details>
-
-## 技术亮点
-
-- **全局开关跨 iframe**：顶层按钮通过 `postMessage` 广播开始/停止/暂停到各 iframe，不会"顶层点了子 iframe 还在停"。
-- **统一页面检测与分发**：`ne21RunCurrentPage()` 按 URL + DOM 特征判断页面类型，再进入对应的任务处理函数（`missonStart` / `missonExam` / `missonHomeWork` / `tcBoot` 等）。
-- **原生多模态分流**：一个 Key，文本走文本模型，图片自动转视觉模型，避免接口 400。
-- **三级答案匹配**：精确匹配 → Levenshtein 编辑距离 → 字母回退；内置 Typr.js + MD5 还原超星 `font-cxsecret` 混淆字体。
-- **状态以平台为准**：完成标记、节点分数、作答记录都读平台结构化数据并校验新鲜度，不拿旧成绩当新结果。
-- **可控与可恢复**：停止会取消等待并 abort 进行中的请求；重试有上限（AI 超时 2 次、未完成任务点 5/10 次）；日志跨 iframe 去重。
-
 ## 常见问题
 
-<details>
-<summary>为什么进入页面后什么都没发生？</summary>
+### 为什么进入页面后什么都没发生？
 
 脚本默认不自动开工。请点浮窗控制条的 `▶ 开始`，脚本会先检测当前页面类型，再开始处理。
-</details>
 
-<details>
-<summary>文档 / PPT 任务卡住了怎么办？</summary>
+### 文档 / PPT 任务卡住了怎么办？
 
 可能是预览页跨域或平台页面结构变化。点 `⏹ 停止` 后手动处理该任务；日志会给出「跨域限制，降级为直接提交」或超时提示。
-</details>
 
-<details>
-<summary>API 请求失败？</summary>
+### API 请求失败？
 
 看日志里的错误信息：常见原因是 Key 无效、余额不足或代理不通。检查 API 地址与系统时间。脚本最多对超时自动重试 2 次。
-</details>
 
-<details>
-<summary>图片题识别不出来？</summary>
+### 图片题识别不出来？
 
 确认「图片题处理」不是「只用文本模型」，多模态模型填 `deepseek-flash`（`deepseek-v4-pro` 不支持图片）。报 400 时脚本会自动改走多模态模型并在日志里警告。
-</details>
 
-<details>
-<summary>视频没有倍速？</summary>
+### 视频没有倍速？
 
 部分课程禁用了倍速菜单，脚本会回退到 1×，避免进度被平台清零。
-</details>
 
-<details>
-<summary>考试会自动交卷吗？</summary>
+### 考试会自动交卷吗？
 
 不会。整卷预览模式答完题后由你核对并手动交卷；提交前脚本会提示还有哪些题没作答。
-</details>
 
-## 项目结构
+## 注意事项
 
-```text
-学习通脚本/
-├── chaoxing-autoanswer.user.js   # 主脚本（约 1.2 万行，油猴直接安装）
-├── assets/readme/                # README 用 SVG（hero / 流程图）
-├── CHANGELOG.md                  # 技术更新记录（按阶段合并）
-└── README.md
-```
-
-## 开发
-
-直接编辑 `chaoxing-autoanswer.user.js`，在 Tampermonkey 里加载本地文件即可调试；没有构建步骤。改动后同步更新脚本头部 `@version` 与 `TC_BUILD`，便于定位问题版本。
+- 脚本进入页面后默认不自动运行，需要手动点击 `▶ 开始`；考试整卷预览答完后不会自动交卷。
+- 图片题默认使用支持视觉的 `deepseek-flash`；使用纯文本模型时图片题不会被识别。
+- DeepSeek API Key 与 API 费用由用户自备；请妥善保管 Key。
+- 请遵守学校、课程与目标平台的使用规定，仅在允许的课程与账号环境中使用。
 
 ## 免责声明
 
@@ -202,11 +165,7 @@
 - [DeepSeek](https://www.deepseek.com/) — 文本推理与原生多模态视觉模型
 - DeepSeek Harness — AI 辅助开发
 
-## 参考资料
+## 更新日志与许可
 
-- [DeepSeek 模型与定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)
-- [DeepSeek Vision 图片输入指南](https://api-docs.deepseek.com/zh-cn/guides/vision)
-
-## 许可证
-
-MIT © [Khihl-lucky](https://github.com/Khihl-lucky)
+- 技术更新记录见 [CHANGELOG.md](https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/blob/main/CHANGELOG.md)。
+- 本项目采用 [MIT License](https://github.com/Khihl-lucky/ChaoXing-AutoAnswer/blob/main/LICENSE)，MIT © Khihl-lucky。
