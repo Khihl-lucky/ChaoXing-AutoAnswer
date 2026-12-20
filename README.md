@@ -23,11 +23,11 @@ v3.0.46 · MIT · 非官方用户脚本
 
 **AI 实践任务链：最终得分 96 分（达标线 60 分）**
 
-[![高分任务链实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/01-task-chain.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/01-task-chain.png)
+[![高分任务链实拍](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E9%AB%98%E5%88%86%E4%BB%BB%E5%8A%A1%E9%93%BE_compressed.png)](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E9%AB%98%E5%88%86%E4%BB%BB%E5%8A%A1%E9%93%BE_compressed.png)
 
 | 测验实拍：答案与正确答案一致，平台判定正确 | 自动完成任务点：已完成 58 / 58 |
 | :---: | :---: |
-| [![高分测验实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/02-quiz.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/02-quiz.png) | [![自动完成任务点实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/03-task-points.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/03-task-points.png) |
+| [![高分测验实拍](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E9%AB%98%E5%88%86%E6%B5%8B%E9%AA%8C_compressed.png)](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E9%AB%98%E5%88%86%E6%B5%8B%E9%AA%8C_compressed.png) | [![自动完成任务点实拍](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E8%87%AA%E5%8A%A8%E5%AE%8C%E6%88%90%E4%BB%BB%E5%8A%A1%E7%82%B9_compressed.png)](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E8%87%AA%E5%8A%A8%E5%AE%8C%E6%88%90%E4%BB%BB%E5%8A%A1%E7%82%B9_compressed.png) |
 
 ## 快速开始
 
@@ -67,7 +67,7 @@ v3.0.46 · MIT · 非官方用户脚本
 
 **脚本界面实拍：运行状态、任务处理进度与日志都在同一个浮窗。**
 
-[![学习通脚本界面实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/04-ui-panel.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/04-ui-panel.png)
+[![学习通脚本界面实拍](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E5%AD%A6%E4%B9%A0%E9%80%9A%E8%84%9A%E6%9C%AC%E7%95%8C%E9%9D%A2_compressed.png)](https://gitee.com/khihl123/sponsor/raw/master/images/xuexitong/%E5%AD%A6%E4%B9%A0%E9%80%9A%E8%84%9A%E6%9C%AC%E7%95%8C%E9%9D%A2_compressed.png)
 
 ## 怎么工作
 
