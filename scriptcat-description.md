@@ -1,6 +1,6 @@
 # AI学习通助手（DeepSeek 原生多模态）
 
-![超星学习通自动化助手](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/hero.svg)
+![超星学习通自动化助手](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/hero.svg)
 
 ![版本 3.0.46](https://img.shields.io/badge/version-3.0.46-38BDF8?style=flat-square) ![MIT 许可证](https://img.shields.io/badge/license-MIT-22D3EE?style=flat-square) ![Tampermonkey 用户脚本](https://img.shields.io/badge/Tampermonkey-用户脚本-A9B8CE?style=flat-square) ![DeepSeek 原生多模态](https://img.shields.io/badge/DeepSeek-原生多模态-7C8AA5?style=flat-square)
 
@@ -23,11 +23,11 @@ v3.0.46 · MIT · 非官方用户脚本
 
 **AI 实践任务链：最终得分 96 分（达标线 60 分）**
 
-[![高分任务链实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/01-task-chain.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/01-task-chain.png)
+[![高分任务链实拍](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/01-task-chain.png)](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/01-task-chain.png)
 
 | 测验实拍：答案与正确答案一致，平台判定正确 | 自动完成任务点：已完成 58 / 58 |
 | :---: | :---: |
-| [![高分测验实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/02-quiz.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/02-quiz.png) | [![自动完成任务点实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/03-task-points.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/03-task-points.png) |
+| [![高分测验实拍](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/02-quiz.png)](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/02-quiz.png) | [![自动完成任务点实拍](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/03-task-points.png)](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/03-task-points.png) |
 
 ## 快速开始
 
@@ -67,11 +67,11 @@ v3.0.46 · MIT · 非官方用户脚本
 
 **脚本界面实拍：运行状态、任务处理进度与日志都在同一个浮窗。**
 
-[![学习通脚本界面实拍](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/04-ui-panel.png)](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/shots/04-ui-panel.png)
+[![学习通脚本界面实拍](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/04-ui-panel.png)](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/shots/04-ui-panel.png)
 
 ## 怎么工作
 
-![脚本工作流程](https://raw.githubusercontent.com/Khihl-lucky/ChaoXing-AutoAnswer/main/assets/readme/workflow.svg)
+![脚本工作流程](https://cdn.jsdelivr.net/gh/Khihl-lucky/ChaoXing-AutoAnswer@main/assets/readme/workflow.svg)
 
 1. **检测页面**：点击 `▶ 开始` 后，自动判断当前是课程任务、考试、作业、讨论区还是 AI 实践任务链。
 2. **匹配任务**：读取课程页的附件列表与任务点，把每类任务交给对应的处理器。
